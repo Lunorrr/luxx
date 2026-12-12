@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --lux-bg: #040406;
+    --lux-surface: #08090c;
+    --lux-surface-hover: #101218;
+    --lux-border: rgba(255, 255, 255, 0.08);
+    --lux-border-strong: rgba(255, 255, 255, 0.22);
+    --lux-text: #f4f4f6;
+    --lux-muted: #71717a;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: #040406;
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+    letter-spacing: -0.012em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient smoked obsidian depth — subtle silver zenith spotlight, zero neon slop */
+.lux-ambient-canvas {
+  background-color: #040406;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -8%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 78%),
+    radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.025) 0%, transparent 55%);
+}
+
+.lux-surface,
+.lux-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 15, 21, 0.94) 0%, rgba(8, 9, 12, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -18px rgba(0, 0, 0, 0.85);
+}
+
+/* Interactive obsidian cards with crisp platinum edge bloom + pointer spotlight glow */
+.lux-surface-interactive {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(14, 16, 22, 0.94) 0%, rgba(8, 9, 12, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px -14px rgba(0, 0, 0, 0.8);
+  transition:
+    background 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Top specular platinum rim shimmer */
+.lux-surface-interactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--lux-mx, 50%) var(--lux-my, 15%),
+    rgba(255, 255, 255, 0.38),
+    rgba(255, 255, 255, 0.06) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Soft radial interior spotlight aura */
+.lux-surface-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--lux-mx, 50%) var(--lux-my, 15%),
+    rgba(255, 255, 255, 0.095),
+    rgba(255, 255, 255, 0.025) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-surface-interactive:hover,
+.lux-surface-interactive:focus-within {
+  background: linear-gradient(180deg, rgba(20, 22, 30, 0.98) 0%, rgba(11, 12, 17, 1) 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 30px -6px rgba(235, 238, 255, 0.24),
+    0 18px 40px -14px rgba(0, 0, 0, 0.92);
+}
+
+.lux-surface-interactive:hover::before,
+.lux-surface-interactive:hover::after,
+.lux-surface-interactive:focus-within::before,
+.lux-surface-interactive:focus-within::after {
+  opacity: 1;
+}
+
+.lux-search-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px -20px rgba(0, 0, 0, 0.9);
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-search-glow:focus-within,
+.lux-search-glow:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 34px -10px rgba(244, 244, 250, 0.22),
+    0 20px 44px -18px rgba(0, 0, 0, 0.95);
+}
+
+.lux-btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4eb 100%);
+  color: #040406;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 16px -6px rgba(255, 255, 255, 0.28);
+  transition:
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-primary:hover {
+  background: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 22px -4px rgba(255, 255, 255, 0.42);
+}
+
+.lux-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.lux-btn-ghost {
+  background-color: #090a0d;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-ghost:hover {
+  background-color: #13151e;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 18px -8px rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* Horizontal row scrollbar hiding while keeping wheel/arrow scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp subtle entrance without blur or rainbow slop */
+@keyframes luxFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lux-enter {
+  animation: luxFadeIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-enter,
+  .lux-surface-interactive,
+  .lux-surface-interactive::before,
+  .lux-surface-interactive::after,
+  .lux-search-glow,
+  .lux-btn-primary,
+  .lux-btn-ghost {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

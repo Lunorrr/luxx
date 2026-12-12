@@ -1,0 +1,6 @@
+{
+  "name": "Spring Unblocker",
+  "description": "A Frutiger Aero web portal with optical rain-on-glass WebGL physics, fluid-physics view transitions, and curated games & apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
